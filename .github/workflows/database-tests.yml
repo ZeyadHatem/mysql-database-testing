@@ -37,7 +37,7 @@ jobs:
       DB_PASSWORD: test-only
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Load the Sakila sample database (schema, then data)
         run: |
@@ -51,7 +51,7 @@ jobs:
 
       - name: Upload the report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: database-test-report
           path: results/
