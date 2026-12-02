@@ -10,7 +10,11 @@ with **34 SQL test cases**. Every run starts a fresh MySQL 8 server on GitHub Ac
 
 **Result:** 28 passed · 6 failed on **5 real data defects**, all documented and reproducible.
 
-https://github.com/ZeyadHatem/mysql-database-testing/raw/main/docs/media/walkthrough.mp4
+## Walkthrough video
+
+[![Watch the 3-minute walkthrough](docs/media/walkthrough-poster.jpg)](docs/media/walkthrough.mp4)
+
+*Click the image to watch how the project works: the database, the test approach, constraint tests, the CI run and the defects found.*
 
 ---
 
@@ -106,6 +110,7 @@ DB_USER=root DB_PASSWORD=yourpassword ./run-tests.sh
 
 ## Documents
 
+- [Walkthrough video](docs/media/walkthrough.mp4)
 - [Test plan](docs/test-plan.md): scope, approach, entry/exit criteria
 - [Defect report](docs/defects.md): 5 defects with impact and reproduction queries
 - [Test summary report](docs/test-summary-report.md): results of the CI run
