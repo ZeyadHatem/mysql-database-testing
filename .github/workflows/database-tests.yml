@@ -1,0 +1,57 @@
+name: Database tests
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    # Every Monday at 07:23 Cairo time (05:23 UTC)
+    - cron: "23 5 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  sql-tests:
+    name: SQL tests on MySQL 8
+    runs-on: ubuntu-latest
+
+    # A fresh, empty MySQL 8 server just for this run (a throwaway test database)
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: test-only
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -ptest-only"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+
+    env:
+      DB_HOST: 127.0.0.1
+      DB_PORT: "3306"
+      DB_USER: root
+      DB_PASSWORD: test-only
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Load the Sakila sample database (schema, then data)
+        run: |
+          export MYSQL_PWD="$DB_PASSWORD"
+          mysql -h "$DB_HOST" -u "$DB_USER" < database/sakila-schema.sql
+          mysql -h "$DB_HOST" -u "$DB_USER" < database/sakila-data.sql
+          mysql -h "$DB_HOST" -u "$DB_USER" -e "SELECT VERSION(); SELECT COUNT(*) AS customers FROM sakila.customer;"
+
+      - name: Run the SQL tests
+        run: ./run-tests.sh
+
+      - name: Upload the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: database-test-report
+          path: results/
