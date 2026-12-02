@@ -12,7 +12,7 @@ with **34 SQL test cases**. Every run starts a fresh MySQL 8 server on GitHub Ac
 
 ## Walkthrough video
 
-https://github.com/user-attachments/assets/d64073b3-ad20-4864-972f-7a0c7f74a559
+https://github.com/user-attachments/assets/2983bb01-8fb5-4a9b-8d45-d55b3e4d909c
 
 *4:36 · How the project works: the database, the test approach, constraint tests, the CI run and the defects found.*
 
